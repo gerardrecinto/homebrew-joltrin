@@ -1,0 +1,17 @@
+name: test
+on: [push, pull_request]
+jobs:
+  install:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install from this tap
+        run: |
+          brew tap-new local/ci --no-git
+          cp Formula/joltrin.rb "$(brew --repository local/ci)/Formula/"
+          brew install local/ci/joltrin
+          brew test local/ci/joltrin
+          file "$(brew --prefix)/bin/sop-mcp-server"
