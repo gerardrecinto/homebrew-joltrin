@@ -1,5 +1,7 @@
 # homebrew-joltrin
 
+**Live site:** [https://gerardrecinto.github.io/homebrew-joltrin/](https://gerardrecinto.github.io/homebrew-joltrin/)
+
 Homebrew tap for the [Joltrin](https://joltrinhq.com) MCP server.
 
 ```bash
