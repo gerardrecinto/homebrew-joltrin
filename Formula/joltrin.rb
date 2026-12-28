@@ -1,28 +1,28 @@
 class Joltrin < Formula
-  desc "MCP server that blocks an AI agent's risky step until the steps before it are recorded"
+  desc "Blocks an AI agent's risky step until the steps before it are recorded"
   homepage "https://joltrinhq.com"
-  version "5.12.1"
+  version "5.21.0"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/SharedCode/joltrin/releases/download/v5.12.1/sop-mcp-server-darwin-arm64"
-      sha256 "fb3be641acd3b0c973b56fb662a66988e7cd9911c773b1af7d0e765e4cd82221"
+      url "https://github.com/SharedCode/joltrin/releases/download/v5.21.0/sop-mcp-server-darwin-arm64"
+      sha256 "48bf5cb64270c4e1b9b45eb5a875ec39e8177479c51357d2f9427a7ce9ac766b"
     end
     on_intel do
-      url "https://github.com/SharedCode/joltrin/releases/download/v5.12.1/sop-mcp-server-darwin-amd64"
-      sha256 "236a6425eecb158b87c5bff226ee3817247542a562f6f217e1dd1f950c98a2c5"
+      url "https://github.com/SharedCode/joltrin/releases/download/v5.21.0/sop-mcp-server-darwin-amd64"
+      sha256 "307b9a1511cf6bf8bf156f300e591385ebfe2b2b276a1749f2c72610bb9c2093"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/SharedCode/joltrin/releases/download/v5.12.1/sop-mcp-server-linux-arm64"
-      sha256 "7f6f38187c8a2786001b2244c87a1e59c0af2b62b195af20619e3310248730a0"
+      url "https://github.com/SharedCode/joltrin/releases/download/v5.21.0/sop-mcp-server-linux-arm64"
+      sha256 "2ec65f9a874e0b698f3af02d5851957b0c5a3dd1a8afe86bd4c062db4d86b442"
     end
     on_intel do
-      url "https://github.com/SharedCode/joltrin/releases/download/v5.12.1/sop-mcp-server-linux-amd64"
-      sha256 "6fd7647914eafaa70a8b89f0589cfe6e8019f17b0e559418c917a0e69bfd8f89"
+      url "https://github.com/SharedCode/joltrin/releases/download/v5.21.0/sop-mcp-server-linux-amd64"
+      sha256 "505a25bba3c0b02e5c6317a6a0ee0dd31494e52a5ca4d4ff06a8d64d44435c34"
     end
   end
 
@@ -31,6 +31,6 @@ class Joltrin < Formula
   end
 
   test do
-    assert_predicate bin/"sop-mcp-server", :executable?
+    assert_match version.to_s, shell_output("#{bin}/sop-mcp-server --version")
   end
 end
